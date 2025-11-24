@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza Tracker - Gestión de Pedidos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="logo-container">
+                <span class="emoji">🍕</span>
+                <h1>Pizza Tracker</h1>
+            </div>
+            <p class="subtitle">Sistema de Gestión de Pedidos en Tiempo Real</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Formulario de Nuevo Pedido -->
+            <section class="card form-section">
+                <h2>Nuevo Pedido</h2>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="cliente">Nombre del Cliente</label>
+                        <input type="text" id="cliente" placeholder="Ej. Juan Pérez" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="descripcion">Detalle del Pedido</label>
+                        <textarea id="descripcion" placeholder="Ej. 1x Pepperoni Grande, 2x Refrescos..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="urgencia">Nivel de Urgencia</label>
+                        <div class="select-wrapper">
+                            <select id="urgencia">
+                                <option value="Baja">Baja 🟢</option>
+                                <option value="Media" selected>Media 🟡</option>
+                                <option value="Alta">Alta 🔴</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr auto; gap: 1rem;">
+                        <button type="submit" class="btn-primary" id="submitBtn">
+                            <span id="submitText">Confirmar Pedido</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </button>
+                        <button type="button" class="btn-cancel" id="cancelBtn" onclick="cancelEdit()">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Lista de Pedidos -->
+            <section class="orders-section">
+                <div class="section-header">
+                    <h2>Pedidos Activos</h2>
+                    <span class="badge-count" id="orderCount">0</span>
+                </div>
+                <div id="ordersGrid" class="orders-grid">
+                    <!-- Los pedidos se renderizarán aquí -->
+                    <div class="loading-state">Cargando pedidos...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
