@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Pizza Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container login-page">
+        <div class="card login-card">
+            <div class="logo-container">
+                <span class="emoji">🍕</span>
+                <h1>Pizza Tracker</h1>
+            </div>
+            <h2 style="text-align: center; margin-bottom: 2rem;">Acceso de Empleados</h2>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="employeeName">Nombre del Empleado</label>
+                    <input type="text" id="employeeName" placeholder="Ingresa tu nombre" autocomplete="off">
+                    <p class="error-message" id="errorMsg"></p>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <span>Ingresar al Sistema</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path>
+                        <polyline points="10 17 15 12 10 7"></polyline>
+                        <line x1="15" y1="12" x2="3" y2="12"></line>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+
+</html>

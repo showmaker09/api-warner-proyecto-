@@ -2,9 +2,36 @@ const API_URL = '/api/pedidos';
 let editingId = null;
 
 document.addEventListener('DOMContentLoaded', () => {
+    checkAuth();
     fetchPedidos();
+
     document.getElementById('orderForm').addEventListener('submit', handleFormSubmit);
 });
+
+function checkAuth() {
+    const employeeName = localStorage.getItem('pizza_employee');
+    if (!employeeName) {
+        window.location.href = 'login.html';
+        return;
+    }
+
+    // Display user info
+    const displayEmployeeName = document.getElementById('displayEmployeeName');
+    const userInitial = document.getElementById('userInitial');
+    const userBar = document.getElementById('userBar');
+
+    if (displayEmployeeName) displayEmployeeName.textContent = employeeName;
+    if (userInitial) userInitial.textContent = employeeName.charAt(0).toUpperCase();
+    if (userBar) userBar.style.display = 'flex';
+}
+
+function logout() {
+    localStorage.removeItem('pizza_employee');
+    window.location.href = 'login.html';
+}
+
+// Make logout global
+window.logout = logout;
 
 // Fetch and display orders
 async function fetchPedidos() {
@@ -67,7 +94,6 @@ async function handleFormSubmit(e) {
 
     const submitBtn = document.getElementById('submitBtn');
     const submitText = document.getElementById('submitText');
-    const originalText = submitText.textContent;
 
     submitBtn.disabled = true;
     submitText.textContent = editingId ? 'Actualizando...' : 'Enviando...';
