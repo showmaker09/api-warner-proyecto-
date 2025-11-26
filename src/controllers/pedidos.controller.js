@@ -17,27 +17,35 @@ const getPedido = (req, res) => {
 };
 
 const createPedido = (req, res) => {
-    const { cliente, descripcion, urgencia } = req.body;
+    const { cliente, tamano, ingrediente, bebida, urgencia, razonUrgencia, repartidor } = req.body;
 
-    if (!cliente || !descripcion) {
-        return res.status(400).json({ message: 'Cliente y descripción son requeridos' });
+    if (!cliente) {
+        return res.status(400).json({ message: 'El nombre del cliente es requerido' });
     }
 
-    const newPedido = pedidosService.createPedido({ cliente, descripcion, urgencia });
-    res.status(201).json(newPedido);
+    try {
+        const newPedido = pedidosService.createPedido({ cliente, tamano, ingrediente, bebida, urgencia, razonUrgencia, repartidor });
+        res.status(201).json(newPedido);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
 };
 
 const updatePedido = (req, res) => {
     const { id } = req.params;
-    const { descripcion, urgencia } = req.body;
+    const { tamano, ingrediente, bebida, urgencia, razonUrgencia, repartidor } = req.body;
 
-    const updatedPedido = pedidosService.updatePedido(id, { descripcion, urgencia });
+    try {
+        const updatedPedido = pedidosService.updatePedido(id, { tamano, ingrediente, bebida, urgencia, razonUrgencia, repartidor });
 
-    if (!updatedPedido) {
-        return res.status(404).json({ message: 'Pedido no encontrado' });
+        if (!updatedPedido) {
+            return res.status(404).json({ message: 'Pedido no encontrado' });
+        }
+
+        res.json(updatedPedido);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
     }
-
-    res.json(updatedPedido);
 };
 
 const deletePedido = (req, res) => {

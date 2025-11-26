@@ -13,11 +13,23 @@ const getPedidoById = (id) => {
 };
 
 const createPedido = (data) => {
+    // Validate driver limit
+    if (data.repartidor && data.repartidor !== 'No asignado') {
+        const driverOrders = database.pedidos.filter(p => p.repartidor === data.repartidor).length;
+        if (driverOrders >= 3) {
+            throw new Error(`El repartidor ${data.repartidor} ya tiene el máximo de 3 pedidos.`);
+        }
+    }
+
     const newPedido = {
         id: currentId++,
         cliente: data.cliente,
-        descripcion: data.descripcion,
-        urgencia: data.urgencia || 'Media'
+        tamano: data.tamano || 'Grande',
+        ingrediente: data.ingrediente || 'Mozzarella',
+        bebida: data.bebida || 'Ninguna',
+        urgencia: data.urgencia || 'Media',
+        razonUrgencia: data.razonUrgencia || null,
+        repartidor: data.repartidor || 'No asignado'
     };
     database.pedidos.push(newPedido);
     return newPedido;
@@ -27,8 +39,20 @@ const updatePedido = (id, data) => {
     const pedido = getPedidoById(id);
     if (!pedido) return null;
 
-    if (data.descripcion !== undefined) pedido.descripcion = data.descripcion;
+    // Validate driver limit if changing driver
+    if (data.repartidor && data.repartidor !== 'No asignado' && data.repartidor !== pedido.repartidor) {
+        const driverOrders = database.pedidos.filter(p => p.repartidor === data.repartidor).length;
+        if (driverOrders >= 3) {
+            throw new Error(`El repartidor ${data.repartidor} ya tiene el máximo de 3 pedidos.`);
+        }
+    }
+
+    if (data.tamano !== undefined) pedido.tamano = data.tamano;
+    if (data.ingrediente !== undefined) pedido.ingrediente = data.ingrediente;
+    if (data.bebida !== undefined) pedido.bebida = data.bebida;
     if (data.urgencia !== undefined) pedido.urgencia = data.urgencia;
+    if (data.razonUrgencia !== undefined) pedido.razonUrgencia = data.razonUrgencia;
+    if (data.repartidor !== undefined) pedido.repartidor = data.repartidor;
 
     return pedido;
 };
