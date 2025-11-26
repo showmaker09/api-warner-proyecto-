@@ -10,6 +10,12 @@
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="search.css">
+    <link rel="stylesheet" href="badges.css">
+    <link rel="stylesheet" href="size.css">
+    <link rel="stylesheet" href="drivers.css">
+    <link rel="stylesheet" href="packages.css">
+    <link rel="stylesheet" href="animations.css">
+    <link rel="stylesheet" href="drivers-status.css">
 </head>
 
 <body>
@@ -30,6 +36,47 @@
                 </svg>
             </button>
         </div>
+
+        <!-- Drivers Widget (Icon Only) -->
+        <div class="drivers-widget">
+            <button class="drivers-toggle-btn" title="Ver Total de Repartidores" onclick="toggleDriverCount()">
+                <span class="drivers-icon">🛵</span>
+                <span class="driver-count-badge" id="driverCountDisplay" style="display: none;">0</span>
+            </button>
+        </div>
+
+        <!-- Driver Selection Modal -->
+        <div class="modal-overlay" id="driverModal">
+            <div class="driver-modal">
+                <h3 class="modal-title">Elige un Repartidor 🛵</h3>
+                <p style="text-align: center; color: #666; font-size: 0.9rem; margin-bottom: 1rem;">
+                    Nota: Los repartidores solo aceptan hasta 3 pedidos activos.
+                </p>
+                <div class="drivers-grid-select" id="driversGridSelect">
+                    <!-- Drivers injected here -->
+                </div>
+                <button class="btn-cancel" onclick="closeDriverModal()"
+                    style="width: 100%; display: block;">Cancelar</button>
+            </div>
+        </div>
+
+        <!-- Urgency Reason Modal -->
+        <div class="modal-overlay" id="urgencyModal">
+            <div class="driver-modal" style="max-width: 400px;">
+                <h3 class="modal-title">¿Por qué es urgente? 🚨</h3>
+                <div class="urgency-options"
+                    style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 1.5rem;">
+                    <button class="btn-primary" onclick="confirmUrgency('Distancia')" style="background: #FF7675;">
+                        🚗 Distancia Larga
+                    </button>
+                    <button class="btn-primary" onclick="confirmUrgency('Cantidad')" style="background: #FF7675;">
+                        🍕 Más de una Pizza
+                    </button>
+                </div>
+                <button class="btn-cancel" onclick="closeUrgencyModal()"
+                    style="width: 100%; display: block;">Cancelar</button>
+            </div>
+        </div>
         <header class="main-header">
             <div class="logo-container">
                 <span class="emoji">🍕</span>
@@ -43,15 +90,67 @@
             <section class="card form-section">
                 <h2>Nuevo Pedido</h2>
                 <form id="orderForm">
+                    <!-- Paquetes Rápidos -->
+                    <label style="margin-bottom: 1rem; display: block;">Combos Rápidos ⚡</label>
+                    <div class="packages-container">
+                        <div class="package-card" onclick="selectPackage('Personal')">
+                            <span class="package-tag">Personal</span>
+                            <span class="package-icon">🎓</span>
+                            <div class="package-title">Student</div>
+                            <div class="package-desc">Pequeña + Pepperoni + Soda</div>
+                        </div>
+                        <div class="package-card" onclick="selectPackage('Pareja')">
+                            <span class="package-tag">Popular</span>
+                            <span class="package-icon">💑</span>
+                            <div class="package-title">Clásico</div>
+                            <div class="package-desc">Grande + Jamón + Soda</div>
+                        </div>
+                        <div class="package-card" onclick="selectPackage('Veggie')">
+                            <span class="package-tag">Light</span>
+                            <span class="package-icon">🍄</span>
+                            <div class="package-title">Veggie</div>
+                            <div class="package-desc">Grande + Champiñones + Limonada</div>
+                        </div>
+                    </div>
+
                     <div class="form-group">
                         <label for="cliente">Nombre del Cliente</label>
                         <input type="text" id="cliente" placeholder="Ej. Juan Pérez" required>
                     </div>
 
-                    <div class="form-group">
-                        <label for="descripcion">Detalle del Pedido</label>
-                        <textarea id="descripcion" placeholder="Ej. 1x Pepperoni Grande, 2x Refrescos..."
-                            required></textarea>
+                    <div class="form-group animate-pop-in">
+                        <label for="tamano">Tamaño de la Pizza</label>
+                        <div class="select-wrapper">
+                            <select id="tamano">
+                                <option value="Grande">Grande (Familiar) 🍕</option>
+                                <option value="Pequeña">Pequeña (Personal) 🤏</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div class="form-group">
+                            <label for="ingrediente">Ingrediente Principal</label>
+                            <div class="select-wrapper">
+                                <select id="ingrediente">
+                                    <option value="Mozzarella">Mozzarella 🧀</option>
+                                    <option value="Pepperoni">Pepperoni 🍕</option>
+                                    <option value="Jamón">Jamón 🍖</option>
+                                    <option value="Champiñones">Champiñones 🍄</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bebida">Bebida</label>
+                            <div class="select-wrapper">
+                                <select id="bebida">
+                                    <option value="Ninguna">Ninguna</option>
+                                    <option value="Limonada">Limonada 🍋</option>
+                                    <option value="Soda">Soda 🥤</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                     <div class="form-group">

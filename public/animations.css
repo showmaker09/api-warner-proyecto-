@@ -1,0 +1,19 @@
+/* Add pulse animation for inputs when auto-filled */
+@keyframes pulseInput {
+    0% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4);
+    }
+
+    70% {
+        box-shadow: 0 0 0 10px rgba(255, 107, 107, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(255, 107, 107, 0);
+    }
+}
+
+.pulse-input {
+    animation: pulseInput 0.5s ease-out;
+    border-radius: 12px;
+}

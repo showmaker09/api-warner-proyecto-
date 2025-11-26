@@ -4,7 +4,7 @@
     --secondary: #4ECDC4;
     --dark: #2D3436;
     --gray: #636E72;
-    --light: #F7F9FC;
+    --light: #FFF3E0;
     --white: #FFFFFF;
     --shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
     --shadow-hover: 0 15px 30px rgba(0, 0, 0, 0.1);
@@ -28,7 +28,10 @@
 
 body {
     font-family: var(--font-main);
-    background-color: var(--light);
+    background: linear-gradient(135deg, #FFF3E0 0%, #FFCC80 100%);
+    /* Warm Peach/Orange Gradient */
+    background-attachment: fixed;
+    /* Keeps gradient fixed on scroll */
     color: var(--dark);
     line-height: 1.6;
     min-height: 100vh;

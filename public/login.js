@@ -1,8 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Check if already logged in
-    if (localStorage.getItem('pizza_employee')) {
-        window.location.href = 'index.html';
-    }
+    // Clear any previous session on load
+    sessionStorage.clear();
+    localStorage.clear(); // Clear local storage too just in case
 
     const loginForm = document.getElementById('loginForm');
     const nameInput = document.getElementById('employeeName');
@@ -32,8 +31,8 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
-        // Success
-        localStorage.setItem('pizza_employee', name);
+        // Success - Use sessionStorage for temporary session
+        sessionStorage.setItem('pizza_employee', name);
         window.location.href = 'index.html';
     });
 
