@@ -9,6 +9,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="search.css">
 </head>
 
 <body>
@@ -84,8 +85,13 @@
             <!-- Lista de Pedidos -->
             <section class="orders-section">
                 <div class="section-header">
-                    <h2>Pedidos Activos</h2>
-                    <span class="badge-count" id="orderCount">0</span>
+                    <div class="header-title">
+                        <h2>Pedidos Activos</h2>
+                        <span class="badge-count" id="orderCount">0</span>
+                    </div>
+                    <div class="search-container">
+                        <input type="text" id="searchInput" placeholder="Buscar por ID..." class="search-input">
+                    </div>
                 </div>
                 <div id="ordersGrid" class="orders-grid">
                     <!-- Los pedidos se renderizarán aquí -->

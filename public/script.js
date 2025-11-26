@@ -1,11 +1,17 @@
 const API_URL = '/api/pedidos';
 let editingId = null;
+let allPedidos = []; // Store all orders locally for filtering/sorting
 
 document.addEventListener('DOMContentLoaded', () => {
     checkAuth();
     fetchPedidos();
 
     document.getElementById('orderForm').addEventListener('submit', handleFormSubmit);
+
+    // Add search listener
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+        renderOrders(e.target.value);
+    });
 });
 
 function checkAuth() {
@@ -36,32 +42,58 @@ window.logout = logout;
 // Fetch and display orders
 async function fetchPedidos() {
     const grid = document.getElementById('ordersGrid');
-    const countBadge = document.getElementById('orderCount');
 
     try {
         const response = await fetch(API_URL);
-        const pedidos = await response.json();
+        allPedidos = await response.json(); // Store in global variable
 
-        countBadge.textContent = pedidos.length;
-        grid.innerHTML = '';
+        renderOrders(); // Render with default (empty) search
 
-        if (pedidos.length === 0) {
-            grid.innerHTML = `
-                <div class="loading-state">
-                    <p>No hay pedidos activos 🍽️</p>
-                </div>
-            `;
-            return;
-        }
-
-        pedidos.forEach(pedido => {
-            const card = createOrderCard(pedido);
-            grid.appendChild(card);
-        });
     } catch (error) {
         console.error('Error fetching pedidos:', error);
         grid.innerHTML = '<div class="loading-state">Error al cargar los pedidos 😕</div>';
     }
+}
+
+// Render orders with filtering and sorting
+function renderOrders(searchTerm = '') {
+    const grid = document.getElementById('ordersGrid');
+    const countBadge = document.getElementById('orderCount');
+
+    // 1. Filter by ID (if search term exists)
+    let filteredPedidos = allPedidos;
+    if (searchTerm) {
+        filteredPedidos = allPedidos.filter(p =>
+            String(p.id).includes(searchTerm)
+        );
+    }
+
+    // 2. Sort by Urgency (Alta > Media > Baja)
+    const urgencyWeight = { 'Alta': 3, 'Media': 2, 'Baja': 1 };
+
+    filteredPedidos.sort((a, b) => {
+        const weightA = urgencyWeight[a.urgencia] || 0;
+        const weightB = urgencyWeight[b.urgencia] || 0;
+        return weightB - weightA; // Descending order
+    });
+
+    // 3. Update UI
+    countBadge.textContent = filteredPedidos.length;
+    grid.innerHTML = '';
+
+    if (filteredPedidos.length === 0) {
+        grid.innerHTML = `
+            <div class="loading-state">
+                <p>${searchTerm ? 'No se encontraron pedidos con ese ID 🔍' : 'No hay pedidos activos 🍽️'}</p>
+            </div>
+        `;
+        return;
+    }
+
+    filteredPedidos.forEach(pedido => {
+        const card = createOrderCard(pedido);
+        grid.appendChild(card);
+    });
 }
 
 // Create HTML for a single order card
